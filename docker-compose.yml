@@ -1,0 +1,17 @@
+services:
+  docx-replacer:
+    build: .
+    image: docx-paragraph-replacer:latest
+    volumes:
+      # Monta la carpeta local ./docs → /docs dentro del contenedor
+      # Coloca aquí documento1.docx y documento2.docx
+      - ./docs:/docs
+    # Sobreescribe CMD con los argumentos deseados.
+    # Ejemplo de uso con docker compose run:
+    #   docker compose run --rm docx-replacer \
+    #       --doc1 /docs/documento1.docx \
+    #       --doc2 /docs/documento2.docx \
+    #       --output /docs/documento3.docx \
+    #       --search "párrafo que quiero reemplazar" \
+    #       --replace-index 1
+    command: ["--help"]
